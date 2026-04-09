@@ -8,7 +8,7 @@ const HIGHLIGHTED_COUNTRIES = new Set([
   "CHN", "JPN", "KOR", "IND", "PAK", "BGD", "LKA", "THA", "VNM", "IDN", "PHL",
   "MYS", "SGP", "KAZ", "UZB", "TKM", "AZE", "ARM", "GEO", "IRN", "IRQ", "SYR",
   "JOR", "LBN", "ISR", "SAU", "ARE", "QAT", "KWT", "BHR", "TUR", "AFG", "TJK",
-  "KGZ", "MNG", "LAO", "KHM", "MMR",
+  "KGZ", "MNG", "LAO", "KHM",
   "GBR", "FRA", "DEU", "ESP", "PRT", "ITA", "NLD", "BEL", "LUX", "CHE", "AUT",
   "POL", "CZE", "SVK", "HUN", "ROU", "BGR", "HRV", "SVN", "SRB", "MNE", "BIH",
   "ALB", "MKD", "GRC", "CYP", "MLT", "DNK", "SWE", "NOR", "FIN", "EST", "LVA",
@@ -29,15 +29,33 @@ export default function WorldMap() {
   const { t } = useLanguage();
 
   return (
-    <section id="map" className="py-24 bg-gray-50">
+    <section id="map" className="py-24" style={{ backgroundColor: "#F6F3F2" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
-          <div className="text-xs font-semibold uppercase tracking-widest text-blue-700 mb-3 font-heading">Geography</div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 font-heading">{t.map.title}</h2>
-          <div className="w-12 h-0.5 bg-blue-800 mt-4" />
+          <div
+            className="text-xs font-bold uppercase font-heading mb-3"
+            style={{ color: "#AF101A", letterSpacing: "0.10em" }}
+          >
+            Geography
+          </div>
+          <h2
+            className="text-2xl sm:text-3xl font-bold font-heading"
+            style={{ color: "#1C1716", letterSpacing: "-0.02em" }}
+          >
+            {t.map.title}
+          </h2>
+          <div className="w-12 h-1 mt-4" style={{ backgroundColor: "#AF101A" }} />
         </div>
 
-        <div className="bg-white border border-gray-200 rounded-sm overflow-hidden">
+        <div
+          className="overflow-hidden"
+          style={{
+            backgroundColor: "#FFFFFF",
+            border: "0.5px solid #E0DBDA",
+            borderRadius: 2,
+            boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
+          }}
+        >
           <ComposableMap
             projection="geoMercator"
             projectionConfig={{ scale: 130, center: [10, 20] }}
@@ -53,12 +71,12 @@ export default function WorldMap() {
                     <Geography
                       key={geo.rsmKey}
                       geography={geo}
-                      fill={highlighted ? "#1e3a8a" : "#d1d5db"}
-                      stroke="#f9fafb"
+                      fill={highlighted ? "#AF101A" : "#E0DBDA"}
+                      stroke="#FCF9F8"
                       strokeWidth={0.4}
                       style={{
                         default: { outline: "none" },
-                        hover: { outline: "none", fill: highlighted ? "#1d4ed8" : "#d1d5db" },
+                        hover: { outline: "none", fill: highlighted ? "#8A0D15" : "#E0DBDA" },
                         pressed: { outline: "none" },
                       }}
                     />
@@ -69,13 +87,13 @@ export default function WorldMap() {
           </ComposableMap>
         </div>
 
-        <div className="mt-6 flex items-center gap-6 text-sm text-gray-600">
+        <div className="mt-5 flex items-center gap-6 text-sm" style={{ color: "#5A5350" }}>
           <div className="flex items-center gap-2">
-            <div className="w-4 h-3 rounded-sm bg-blue-900" />
+            <div className="w-4 h-3" style={{ backgroundColor: "#AF101A", borderRadius: 1 }} />
             <span>Active coverage</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-4 h-3 rounded-sm bg-gray-300" />
+            <div className="w-4 h-3" style={{ backgroundColor: "#E0DBDA", borderRadius: 1 }} />
             <span>Not covered</span>
           </div>
         </div>

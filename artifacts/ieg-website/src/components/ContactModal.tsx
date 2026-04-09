@@ -28,52 +28,81 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
     }, 2000);
   };
 
+  const inputStyle = {
+    width: "100%",
+    border: "0.5px solid #E0DBDA",
+    borderRadius: 2,
+    padding: "10px 12px",
+    fontSize: 14,
+    backgroundColor: "#F6F3F2",
+    color: "#1C1716",
+    outline: "none",
+  };
+
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center"
-      onClick={onClose}
-    >
-      <div className="absolute inset-0 bg-black/50" />
+    <div className="fixed inset-0 z-50 flex items-center justify-center" onClick={onClose}>
+      <div className="absolute inset-0 bg-black/40" />
       <div
-        className="relative bg-white rounded-sm shadow-xl w-full max-w-lg mx-4 overflow-hidden"
+        className="relative w-full max-w-lg mx-4 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
         data-testid="contact-modal"
+        style={{
+          backgroundColor: "#FFFFFF",
+          borderRadius: 2,
+          boxShadow: "0 12px 32px rgba(0,0,0,0.16)",
+        }}
       >
-        <div className="bg-blue-900 px-6 py-5 flex items-center justify-between">
-          <h3 className="text-white font-bold text-lg font-heading">{t.contact.formTitle}</h3>
-          <button onClick={onClose} className="text-blue-300 hover:text-white transition-colors" data-testid="button-close-modal">
+        <div
+          className="px-6 py-5 flex items-center justify-between"
+          style={{ backgroundColor: "#AF101A" }}
+        >
+          <h3
+            className="font-bold text-lg font-heading"
+            style={{ color: "#FCF9F8", letterSpacing: "-0.02em" }}
+          >
+            {t.contact.formTitle}
+          </h3>
+          <button
+            onClick={onClose}
+            className="transition-opacity opacity-70 hover:opacity-100"
+            style={{ color: "#FCF9F8" }}
+            data-testid="button-close-modal"
+          >
             <X size={20} />
           </button>
         </div>
 
-        <div className="px-6 py-4 border-b border-gray-100">
-          <div className="flex flex-wrap gap-4">
+        <div className="px-6 py-4" style={{ borderBottom: "0.5px solid #E0DBDA" }}>
+          <div className="flex flex-wrap gap-5">
             <a
               href="tel:+79001234567"
-              className="flex items-center gap-2 text-sm text-gray-700 hover:text-blue-900 transition-colors"
+              className="flex items-center gap-2 text-sm transition-colors"
+              style={{ color: "#5A5350" }}
               data-testid="link-phone"
             >
-              <Phone size={16} className="text-blue-800" />
+              <Phone size={15} style={{ color: "#AF101A" }} />
               <span>{t.contact.phone}</span>
             </a>
             <a
               href="https://wa.me/79001234567"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-gray-700 hover:text-green-700 transition-colors"
+              className="flex items-center gap-2 text-sm transition-colors"
+              style={{ color: "#5A5350" }}
               data-testid="link-whatsapp"
             >
-              <MessageCircle size={16} className="text-green-600" />
+              <MessageCircle size={15} style={{ color: "#22c55e" }} />
               <span>WhatsApp</span>
             </a>
             <a
               href="https://t.me/ieg_survey"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-gray-700 hover:text-blue-500 transition-colors"
+              className="flex items-center gap-2 text-sm transition-colors"
+              style={{ color: "#5A5350" }}
               data-testid="link-telegram"
             >
-              <Send size={16} className="text-blue-500" />
+              <Send size={15} style={{ color: "#3b82f6" }} />
               <span>Telegram</span>
             </a>
           </div>
@@ -81,7 +110,10 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
 
         <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
           <div>
-            <label className="block text-xs font-medium text-gray-500 uppercase tracking-wide mb-1.5">
+            <label
+              className="block text-xs font-bold uppercase mb-1.5 font-heading"
+              style={{ color: "#9C9794", letterSpacing: "0.10em" }}
+            >
               {t.contact.name}
             </label>
             <input
@@ -89,12 +121,17 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="w-full border border-gray-200 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700 transition-colors"
+              style={inputStyle}
+              onFocus={(e) => (e.currentTarget.style.borderColor = "#AF101A")}
+              onBlur={(e) => (e.currentTarget.style.borderColor = "#E0DBDA")}
               data-testid="input-name"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-500 uppercase tracking-wide mb-1.5">
+            <label
+              className="block text-xs font-bold uppercase mb-1.5 font-heading"
+              style={{ color: "#9C9794", letterSpacing: "0.10em" }}
+            >
               {t.contact.email}
             </label>
             <input
@@ -102,25 +139,39 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full border border-gray-200 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700 transition-colors"
+              style={inputStyle}
+              onFocus={(e) => (e.currentTarget.style.borderColor = "#AF101A")}
+              onBlur={(e) => (e.currentTarget.style.borderColor = "#E0DBDA")}
               data-testid="input-email"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-500 uppercase tracking-wide mb-1.5">
+            <label
+              className="block text-xs font-bold uppercase mb-1.5 font-heading"
+              style={{ color: "#9C9794", letterSpacing: "0.10em" }}
+            >
               {t.contact.message}
             </label>
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               rows={4}
-              className="w-full border border-gray-200 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700 transition-colors resize-none"
+              style={{ ...inputStyle, resize: "none" }}
+              onFocus={(e) => (e.currentTarget.style.borderColor = "#AF101A")}
+              onBlur={(e) => (e.currentTarget.style.borderColor = "#E0DBDA")}
               data-testid="input-message"
             />
           </div>
           <button
             type="submit"
-            className="w-full bg-blue-900 text-white font-semibold py-3 rounded text-sm hover:bg-blue-800 transition-colors font-heading"
+            className="w-full font-bold py-3 text-xs font-heading uppercase transition-colors"
+            style={{
+              backgroundColor: sent ? "#8A0D15" : "#AF101A",
+              color: "#FCF9F8",
+              borderRadius: 2,
+              boxShadow: "0 4px 12px rgba(175,16,26,0.30)",
+              letterSpacing: "0.10em",
+            }}
             data-testid="button-send"
           >
             {sent ? "✓ Sent!" : t.contact.send}
